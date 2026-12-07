@@ -32,10 +32,16 @@ a grafy ve složce `grafy/`. Výsledky jsou díky `random_state=42` pokaždé st
 - **Všechny atributy jsou číselné** (float) → kategorická data nejsou, kódování (OneHotEncoder) není potřeba.
 - **Chybějící hodnoty** jsou ve 3 sloupcích, celkem v 1 265 řádcích (39 %). Mazat je by znamenalo
   přijít o velkou část dat, proto je doplňujeme **mediánem** (`SimpleImputer`) **uvnitř pipeline**.
-- **Zastoupení tříd:** 1 998 nepitných (61 %) vs. 1 278 pitných (39 %) → mírně nevyvážené
-  (`grafy/1_zastoupeni_trid.png`).
+- **Zastoupení tříd:** 1 998 nepitných (61 %) vs. 1 278 pitných (39 %) → mírně nevyvážené.
+
+  ![Zastoupení tříd](grafy/1_zastoupeni_trid.png)
+
 - **Atributy samy o sobě třídy téměř nerozlišují:** korelace s cílem jsou všechny pod |0,035|
-  a průměry obou tříd jsou skoro stejné (`grafy/2_rozdeleni_atributu.png`, `grafy/3_korelace.png`).
+  a průměry obou tříd jsou skoro stejné.
+
+  ![Rozdělení atributů podle třídy](grafy/2_rozdeleni_atributu.png)
+
+
   Třídy se ale liší **šířkou rozdělení** (směrodatnou odchylkou):
 
   | atribut | sm. odch. nepitná | sm. odch. pitná |
@@ -47,6 +53,7 @@ a grafy ve složce `grafy/`. Výsledky jsou díky `random_state=42` pokaždé st
 
   Tedy např. pitné vzorky mají sírany „rozházenější“ na obě strany, pH zase víc kolem středu.
   Tohle je **nelineární** vztah – lineární model ho nezachytí, rozhodovací stromy ano (to se potvrdí níže).
+
 
 ## 2. Rozdělení dat a pipeline
 
@@ -83,7 +90,10 @@ Pozitivní třída = „pitná“ (1).
 | logistická regrese | 0,524 | 0,526 | 0,415 | 0,531 | 0,466 | 0,547 |
 | **náhodný les** | **0,649** | **0,608** | **0,569** | 0,418 | **0,482** | **0,660** |
 
-Matice záměn (`grafy/4_matice_zamen.png`):
+
+Matice záměn:
+
+![Matice záměn](grafy/4_matice_zamen.png)
 
 | | TN | FP | FN | TP |
 |---|---|---|---|---|
@@ -99,8 +109,10 @@ Matice záměn (`grafy/4_matice_zamen.png`):
 | náhodný les | 0,669 ± 0,016 | 0,638 ± 0,019 | 0,696 ± 0,013 |
 
 Důležitost atributů náhodného lesa – permutační (o kolik klesne ROC AUC, když atribut zamíchám),
-`grafy/6_dulezitost_atributu.png`: **Sulfate 0,099, ph 0,081**, Hardness 0,044, Chloramines 0,043,
+**Sulfate 0,099, ph 0,081**, Hardness 0,044, Chloramines 0,043,
 Solids 0,039; ostatní ≈ 0 (model je nevyužívá).
+
+![Důležitost atributů](grafy/6_dulezitost_atributu.png)
 
 ## 5. Závěry
 
