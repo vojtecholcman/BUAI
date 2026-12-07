@@ -1,0 +1,50 @@
+{
+  "nahodne_rozdeleni": {
+    "pocet_trenovacich": 13903,
+    "pocet_testovacich": 3476,
+    "referencni_nahodny_les": {
+      "testovaci": {
+        "MAE": 25.390121150474,
+        "MSE": 1807.5187530678663,
+        "RMSE": 42.51492388641742
+      }
+    },
+    "novy_model": {
+      "trenovaci": {
+        "MAE": 16.875330556758247,
+        "MSE": 737.1126295496184,
+        "RMSE": 27.149818223141356
+      },
+      "testovaci": {
+        "MAE": 21.67645614944701,
+        "MSE": 1258.9453930522448,
+        "RMSE": 35.481620496423844
+      }
+    }
+  },
+  "casove_rozdeleni": {
+    "pocet_trenovacich": 13903,
+    "pocet_testovacich": 3476,
+    "test_od": "2012-08-07",
+    "prumer_vypujcek_v_testu": 248.75460299194475,
+    "referencni_nahodny_les": {
+      "testovaci": {
+        "MAE": 44.99078528960492,
+        "MSE": 4838.2220108966085,
+        "RMSE": 69.55732895171154
+      }
+    },
+    "novy_model": {
+      "trenovaci": {
+        "MAE": 17.982605545783027,
+        "MSE": 814.2099852232824,
+        "RMSE": 28.53436498720941
+      },
+      "testovaci": {
+        "MAE": 35.181873846307994,
+        "MSE": 3182.1866569471536,
+        "RMSE": 56.410873570147395
+      }
+    }
+  }
+}
