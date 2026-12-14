@@ -1,0 +1,5 @@
+argparse
+gymnasium
+numpy
+pygame
+matplotlib

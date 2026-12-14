@@ -1,0 +1,22 @@
+Vytvoř školní prezentaci na téma „Zpětnovazební učení – Q-learning“
+(Téma 3, Strojové učení). Autor: Vojtěch Holcman. Délka 10–15 minut,
+česky, pro spolužáky, kteří strojové učení neznají.
+
+Obsah:
+1. Úvod do problému: jak naučit stroj něco, co neumíme popsat pravidly
+2. Srovnání: učení s učitelem, bez učitele, zpětnovazební + kde se používá
+3. Princip: agent, prostředí, stav, akce, odměna
+4. Úloha CartPole (balancování tyče na vozíku)
+5. Q-learning: Q-tabulka, aktualizační pravidlo, význam α a γ, ε-greedy
+6. Praxe: rozdělení spojitých stavů do přihrádek, ukázka kódu
+7. Živá ukázka, graf výsledků, limity (a zmínka o DQN), shrnutí
+
+Forma:
+- jeden soubor index.html, který funguje i bez internetu
+- asi 14 slidů, málo textu, jednoduché vysvětlení s příklady ze života
+- ovládání šipkami, poznámky řečníka ke každému slidu
+
+K tomu napiš v Pythonu (Gymnasium, NumPy) skript cartpole_qlearning.py
+s režimy random (nenaučený agent), train (trénink a graf učení)
+a play (naučený agent). Výsledky na slidech musí pocházet ze skutečného
+běhu skriptu, nic si nevymýšlej.
